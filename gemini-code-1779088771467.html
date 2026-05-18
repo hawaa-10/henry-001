@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مذكرات هنري كريل السرية ⏳🕷️</title>
+    <style>
+        /* الأجواء الغامضة والـ Dark Luxury لمسلسل سترينجر ثينقز */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #0b0705; /* أسود داكن مائل للبني المحروق */
+            background-image: radial-gradient(circle, #1a100b 0%, #050302 80%);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #d4c5b9; /* لون عتيق خافت */
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #9e2a2b; /* أحمر داكن يمثل أجواء فيكنا */
+            text-shadow: 0 0 10px rgba(158, 42, 43, 0.5);
+        }
+
+        /* حاوية الكتاب السحري */
+        .book-container {
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .book {
+            width: 280px;
+            height: 380px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        /* غلاف الكتاب العتيق */
+        .cover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #2b1a11; /* جلد بني عتيق غامق */
+            border: 2px solid #543d2b;
+            border-radius: 4px 15px 15px 4px;
+            transform-origin: left center;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backface-visibility: hidden;
+            z-index: 2;
+            border-left: 10px solid #1c100a;
+        }
+
+        .cover-title {
+            color: #c4a482; /* ذهبي مطفي برونزي */
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 15px;
+            border: 1px double #c4a482;
+            margin: 10px;
+            letter-spacing: 1px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .cover-decor {
+            font-size: 1.8rem;
+            color: #8a181a; /* أحمر عتيق */
+            margin: 10px 0;
+        }
+
+        /* الصفحات الداخلية للكتاب */
+        .page {
+            position: absolute;
+            width: 96%;
+            height: 96%;
+            top: 2%;
+            right: 0;
+            background-color: #f4ebd9; /* ورق قديم مصفر */
+            border-radius: 2px 12px 12px 2px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            box-sizing: border-box;
+            box-shadow: inset 10px 0 30px rgba(0,0,0,0.15);
+            border: 1px solid #dcd1ba;
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            color: #1a110b; /* حبر أسود بني قديم */
+            font-weight: bold;
+        }
+
+        /* أنميشن فتح مذكرات فيكنا */
+        .book-container.open .cover {
+            transform: rotateY(155deg);
+        }
+
+        .book-container.open .quote-text {
+            opacity: 1;
+            transition-delay: 0.5s;
+        }
+
+        /* تلميح أسفل الشاشة */
+        .hint {
+            margin-top: 35px;
+            font-size: 0.85rem;
+            opacity: 0.5;
+            letter-spacing: 1px;
+            color: #d4c5b9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Henry Creel's Notebook ⏳🕰️</h1>
+
+    <div class="book-container" onclick="toggleBook()">
+        <div class="book" id="creelBook">
+            <div class="cover">
+                <div class="cover-decor">🕷️</div>
+                <div class="cover-title">مذكرات عائلة كريل <br> 1959</div>
+                <div class="cover-decor">⏳</div>
+            </div>
+            <div class="page">
+                <p class="quote-text" id="quoteField">جاري فتح صفحات الماضي...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hint">اضغطي على مذكرات هنري لفك القفل وقراءة أفكاره...</div>
+
+    <script>
+        // أشهر العبارات الفلسفية والعميقة لهنري كريل (فيكنا) من مسلسل Stranger Things
+        const creelQuotes = [
+            "«البشر مخلوقات فريدة.. يخلقون نظاماً فرضوه على أنفسهم. يوم، شهر، سنة.. جدول زمني مرعب حيث كل شيء مُقيد.» 🕰️",
+            "«أكثر اللحظات رعباً هي تلك التي تدرك فيها أن الوحش لم يكن أبداً خارجاً... بل كان في الداخل، ينتظر.» 🖤",
+            "«الزمن... الزمن هو أداة. وأنا بارع جداً في استخدامها.» ⏳",
+            "«الألم، الحزن، الخوف... هذه هي اللغات الوحيدة التي يفهمها هذا العالم الضعيف.» 🕷️",
+            "«هل تشعر بذلك؟ التغيير؟ إنه قادم. وأنا ساكون هناك، في قلبه.» 🩸"
+        ];
+
+        let isOpen = false;
+
+        function toggleBook() {
+            const bookContainer = document.querySelector('.book-container');
+            const quoteField = document.getElementById('quoteField');
+            
+            if (!isOpen) {
+                // عند فتح الكتاب يتم اختيار عبارة قوية من عبارات هنري كريل
+                const randomQuote = creelQuotes[Math.floor(Math.random() * creelQuotes.length)];
+                quoteField.textContent = randomQuote;
+                bookContainer.classList.add('open');
+                isOpen = true;
+            } else {
+                // إغلاق الكتاب
+                bookContainer.classList.remove('open');
+                isOpen = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
